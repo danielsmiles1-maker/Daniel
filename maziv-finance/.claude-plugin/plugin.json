@@ -1,0 +1,24 @@
+{
+  "name": "maziv-finance",
+  "version": "1.0.0",
+  "description": "AI-augmented finance function for Maziv Group: a seven-agent team (Chief of Staff orchestrator plus FP&A Engine, Consolidation, Monthly Reporting, CFO Report, Board & ARC, and Capital & Investment) that runs the monthly/quarterly reporting cascade and event-driven capital work on the Maziv skill library, with human judgement gates and a closed-loop shared memory.",
+  "author": {
+    "name": "Daniel Smiles — Manager: FP&A, Maziv Group"
+  },
+  "keywords": [
+    "finance",
+    "fp&a",
+    "maziv",
+    "vumatel",
+    "dfa",
+    "consolidation",
+    "ifrs",
+    "board-pack",
+    "arc",
+    "investment",
+    "valuation",
+    "refinancing",
+    "closed-loop"
+  ],
+  "license": "UNLICENSED"
+}
