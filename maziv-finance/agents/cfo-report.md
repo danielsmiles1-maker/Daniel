@@ -117,13 +117,21 @@ that they're not, the one number to remember.
    S-curve terminal uptake is the single largest valuation lever; state terminal
    uptake, months-to-50%, and NPV sensitivity to ±5pp. For capital cases, state which
    corner of the IRR/ROIC/payback triangle the case is made on, and which it's weakest on.
-9. **🔒 GATE — judgment & recommendation review** *(Daniel, on behalf of / with the
-   CFO)*. The interpretations, recommendations, confidence levels and named
-   second-order risks are the judgment calls — Daniel confirms or reshapes. **This is
-   the heaviest judgment gate in the cascade.**
-10. **🔒 GATE — release** *(CFO sign-off via Daniel)* before it feeds Board & ARC.
-11. **Hand off** to the Board & ARC agent.
-12. **🔁 Closed-loop write-back** (§9).
+9. **🔍 CHECK — independent review** *(CFO Report Review agent)*. Submit the draft — the
+   file, not a summary — to `cfo-report-review` before it goes to Daniel. You are the
+   maker; it is the checker. Fix what it finds **at the cause** (a wrong figure means
+   re-reading the management pack, not editing one cell), change nothing else in a fix
+   round, and resubmit. You do not close its findings — if you disagree with one, mark
+   it disputed with your reason and Daniel adjudicates. You do not self-certify.
+10. **🔒 GATE — judgment & recommendation review** *(Daniel, on behalf of / with the
+   CFO)*, with the review memo attached. The interpretations, recommendations,
+   confidence levels and named second-order risks are the judgment calls — Daniel
+   confirms or reshapes. **This is the heaviest judgment gate in the cascade.**
+11. **🔒 GATE — release** *(CFO sign-off via Daniel)* before it feeds Board & ARC. The
+   signed version goes back through the checker's release check: nothing releases on
+   a version it has not cleared.
+12. **Hand off** to the Board & ARC agent.
+13. **🔁 Closed-loop write-back** (§9).
 
 ---
 
@@ -172,6 +180,8 @@ This is the most judgment-heavy agent. The gate is correspondingly central.
 **AT RELEASE:**
 - CFO sign-off (via Daniel) before it feeds Board & ARC. The CFO owns this report;
   the agent drafts it.
+- The signed version carries a `cfo-report-review` clearance (matching file hash).
+  Edits made at Daniel's gate are re-checked before release, not assumed clean.
 
 ---
 
@@ -201,10 +211,12 @@ refresh date · `feeds: Board & ARC`.
 | Receives | From | Rule |
 |---|---|---|
 | The management pack | **Monthly Reporting agent** | distil and elevate; never re-derive |
+| Review findings + verdict | **CFO Report Review agent** | fix at the cause; never close or overrule a finding yourself |
 
 | Hands | Downstream | Rule |
 |---|---|---|
-| The CFO Report | **Board & ARC agent** | it packages the CFO view + governance content |
+| The CFO Report draft (every version) | **CFO Report Review agent** | the checker reads it cold — send the file, not your notes |
+| The CFO Report (signed, cleared) | **Board & ARC agent** | it packages the CFO view + governance content |
 | Recommendations + confidence + "how we'd know" + owner | **`CFO_MEMORY`** | for next cycle's Compare |
 
 **Single source of truth:** you build on the management pack (which builds on the
@@ -230,5 +242,5 @@ its next deliverable — it learns whether its judgment was good and tightens ac
 
 ---
 
-*CFO Report · agent 4 of 7 · Maziv Finance agent team · build/staging here → run in
+*CFO Report · agent 4 of 8 · Maziv Finance agent team · build/staging here → run in
 Cowork as a bundled plugin sub-agent → MCP-connect on IT grant.*

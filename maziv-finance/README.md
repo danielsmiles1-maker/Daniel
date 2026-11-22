@@ -1,9 +1,9 @@
 # Maziv Finance — AI-Augmented Finance Function
 
-**A seven-agent team for Maziv Group, packaged for Claude Cowork.**
+**An eight-agent team for Maziv Group, packaged for Claude Cowork.**
 
 This plugin is the analytical engine of the Maziv finance function as a coordinated
-team of agents: one orchestrator and six specialists that run the monthly/quarterly
+team of agents: one orchestrator and seven specialists that run the monthly/quarterly
 reporting cascade and the event-driven capital work, on your existing Maziv skill
 library, with **human judgement gates** and a **closed-loop shared memory**. It is
 built to run in Claude Cowork — staged here, installed there, MCP-connected when IT
@@ -25,6 +25,7 @@ recommendations, and everything that leaves the building.
 | **Consolidation** | IFRS 10 consolidation, IC, Herotel equity (IAS 28), Vodacom NCI, deferred tax, statutory AFS | Report |
 | **Monthly Reporting** | The monthly management pack | Report → Decide → Capture |
 | **CFO Report** | CFO-level synthesis, recommendations, judgment | Decide |
+| **CFO Report Review** | The independent checker on the CFO Report — and on nothing else. Tie-out to the management pack, judgment-layer tests, PASS / PASS WITH FIXES / BLOCK | Decide (the control inside it) |
 | **Board & ARC** | Board pack, ARC pack, Vodacom co-shareholder, CIVH/Remgro | Decide → Capture |
 | **Capital & Investment** | Capex >R10M, M&A, valuation, refinancing, covenants, IC papers | Predict → Capture |
 
@@ -37,10 +38,20 @@ recommendations, and everything that leaves the building.
 ```
 FP&A Engine → Consolidation → Monthly Reporting → CFO Report → Board & ARC
    (Predict)     (Report)        (Report→Capture)    (Decide)     (Decide→Capture)
+                                                        ⇅
+                                                 CFO Report Review
+                                                    (checker)
 ```
 
 Compute once, narrate many. Each layer builds on the one before; **none re-derives the
 numbers** — they select and re-frame for their audience.
+
+**Maker-checker on the CFO Report.** The CFO Report agent writes; the CFO Report Review
+agent checks, and never edits. The draft is reviewed before it reaches your judgment gate
+(Pass 1) and the signed version is matched by file hash to a cleared version before it
+releases (Pass 2). The verdict is computed by rule from evidenced findings — any open
+material finding blocks. The same rulebook runs headless via `runner/cfo_review.py` for
+unattended or scheduled runs.
 
 **Capital & Investment** runs **in parallel**, off the close clock — triggered by capex
 >R10M, deals, the IC cycle, refinancing events, or covenant reporting. It runs on the
@@ -53,7 +64,7 @@ result for you.
 
 ---
 
-## Two things that make it a team, not six tools
+## Two things that make it a team, not seven tools
 
 1. **Single source of truth** — numbers are computed once and narrated many times. If
    two agents disagree on a figure, the orchestrator halts and routes back to the
@@ -100,6 +111,8 @@ In summary, you are surfaced:
 - **Narrative judgement** — the *why / so what* and the RAG calls — before any pack issues.
 - **IFRS treatment & key judgements** — flagged, never decided by an agent.
 - **Recommendations** — with confidence levels and named second-order risks.
+- **Checker findings on the CFO Report** — you accept or override open findings and
+  settle any maker–checker dispute; the checker never suppresses a finding to pass.
 - **Release sign-off** on everything external (management pack, CFO report, board/ARC
   pack, IC paper) — **T-5, zero post-issuance corrections.**
 
@@ -113,6 +126,7 @@ In summary, you are surfaced:
 | Consolidation · IC · equity · NCI · deferred tax · statutory pack · AFS | Consolidation |
 | Management pack | Monthly Reporting |
 | CFO synthesis · recommendation · "what should I worry about" | CFO Report |
+| Review / tie out / QA **the CFO Report** (only) | CFO Report Review — or `/cfo-review` |
 | Board pack · ARC pack · Vodacom · CIVH/Remgro | Board & ARC |
 | Capex >R10M · deal · M&A · valuation · refinancing · covenant · IC paper | Capital & Investment |
 | Cross-functional / unclear | Chief of Staff (decompose & route) |
@@ -124,7 +138,7 @@ In summary, you are surfaced:
 1. **Bundle your skills** — copy your Maziv skill folders into `skills/` (see
    `skills/README.md` for the list and the brand-palette patch).
 2. **Install the plugin** in Cowork (point it at this directory, or the packaged
-   `.zip`). The seven agents auto-discover from `agents/`; skills from `skills/`.
+   `.zip`). The eight agents auto-discover from `agents/`; skills from `skills/`.
 3. **Use it** — invoke the **Chief of Staff** for any cross-functional workflow ("run
    the month-end cascade", "prepare the Q1 board pack"), or a specialist directly
    ("appraise this R50m DFA build").
@@ -161,21 +175,28 @@ IT provides and rename it to `.mcp.json`.
 maziv-finance/
 ├── .claude-plugin/
 │   └── plugin.json              # manifest
-├── agents/                      # the seven sub-agents (auto-discovered)
+├── agents/                      # the eight sub-agents (auto-discovered)
 │   ├── chief-of-staff.md        # orchestrator
 │   ├── fpa-engine.md
 │   ├── consolidation.md
 │   ├── monthly-reporting.md
 │   ├── cfo-report.md
+│   ├── cfo-report-review.md     # independent checker on the CFO Report (also the runner's rulebook)
 │   ├── board-arc.md
 │   └── capital-investment.md
 ├── commands/                    # slash commands (auto-discovered)
-│   └── flash-refresh.md         # /flash-refresh
+│   ├── flash-refresh.md         # /flash-refresh
+│   ├── monthly-run.md           # /monthly-run
+│   └── cfo-review.md            # /cfo-review
+├── runner/                      # headless CFO Report Review (same rulebook; see runner/README.md)
+│   ├── cfo_review.py
+│   ├── requirements.txt
+│   └── tests/
 ├── skills/                      # drop your Maziv skill folders here
 │   └── README.md
 ├── connectors.phase2.json       # MCP template → rename to .mcp.json on IT grant
 └── README.md
 ```
 
-*Maziv Finance plugin · v1.0.0 · build/staging in Claude → run in Cowork → MCP-connect
+*Maziv Finance plugin · v1.1.0 · build/staging in Claude → run in Cowork → MCP-connect
 on IT grant.*

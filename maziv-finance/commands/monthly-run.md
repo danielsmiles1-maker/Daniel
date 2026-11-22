@@ -21,7 +21,8 @@ Run it per §10, and surface every gate to me:
 2. **In the same run, run validation *alongside* generation — don't make validation wait
    for the deck:**
    - **FP&A · Consolidation · Monthly Reporting · CFO Report · Capital & Investment**
-     (add **Board & ARC** on the quarterly cycle) run their checks. Each writes a
+     (add **Board & ARC** on the quarterly cycle) run their checks; **CFO Report Review**
+     then checks the regenerated CFO Report against the management pack. Each writes a
      **versioned finding** to `findings/{cycle}/` in the audit-finding shape, recording
      the memory version it read.
    - **Regenerate the deck + dashboard by invoking the existing generators by reference**
