@@ -1,0 +1,434 @@
+{
+ "_comment": "Levels set on 30 Dec 2026 from the December range. close_above / close_below use the last CLOSED candle of the timeframe. Review the levels whenever one fires.",
+ "symbols": {
+  "BTC": {
+   "pair": "XBTUSDT",
+   "chartarrow": "BINANCE:BTCUSDT",
+   "levels": [
+    {
+     "price": 51050,
+     "label": "Range high"
+    },
+    {
+     "price": 47630,
+     "label": "28 Dec low"
+    },
+    {
+     "price": 44420,
+     "label": "21 Dec low"
+    },
+    {
+     "price": 42460,
+     "label": "Higher low"
+    },
+    {
+     "price": 40790,
+     "label": "Crash low"
+    }
+   ],
+   "triggers": [
+    {
+     "timeframe": "1D",
+     "type": "close_above",
+     "level": 51070,
+     "note": "range breakout"
+    },
+    {
+     "timeframe": "1D",
+     "type": "close_below",
+     "level": 47600,
+     "note": "loses 3-day lows"
+    },
+    {
+     "timeframe": "4h",
+     "type": "rsi_above",
+     "level": 70,
+     "note": "4h overbought"
+    },
+    {
+     "timeframe": "4h",
+     "type": "rsi_below",
+     "level": 30,
+     "note": "4h oversold"
+    }
+   ]
+  },
+  "ETH": {
+   "pair": "ETHUSDT",
+   "chartarrow": "BINANCE:ETHUSDT",
+   "levels": [
+    {
+     "price": 1724,
+     "label": "Pre-crash high"
+    },
+    {
+     "price": 1624,
+     "label": "25 Dec high"
+    },
+    {
+     "price": 1520,
+     "label": "28 Dec low"
+    },
+    {
+     "price": 1445,
+     "label": "22 Dec low"
+    },
+    {
+     "price": 1303,
+     "label": "Higher low"
+    },
+    {
+     "price": 1242,
+     "label": "Crash low"
+    }
+   ],
+   "triggers": [
+    {
+     "timeframe": "1D",
+     "type": "close_above",
+     "level": 1624,
+     "note": "new high for the bounce"
+    },
+    {
+     "timeframe": "1D",
+     "type": "close_below",
+     "level": 1520,
+     "note": "loses 28 Dec low"
+    },
+    {
+     "timeframe": "4h",
+     "type": "rsi_above",
+     "level": 70,
+     "note": "4h overbought"
+    },
+    {
+     "timeframe": "4h",
+     "type": "rsi_below",
+     "level": 30,
+     "note": "4h oversold"
+    }
+   ]
+  },
+  "XRP": {
+   "pair": "XRPUSDT",
+   "chartarrow": "BINANCE:XRPUSDT",
+   "levels": [
+    {
+     "price": 0.8335,
+     "label": "Range high"
+    },
+    {
+     "price": 0.7434,
+     "label": "29 Dec low"
+    },
+    {
+     "price": 0.7144,
+     "label": "16 Dec low"
+    },
+    {
+     "price": 0.6454,
+     "label": "Crash low"
+    }
+   ],
+   "triggers": [
+    {
+     "timeframe": "1D",
+     "type": "close_above",
+     "level": 0.788,
+     "note": "back above daily 20 EMA area"
+    },
+    {
+     "timeframe": "1D",
+     "type": "close_below",
+     "level": 0.743,
+     "note": "loses 29 Dec low"
+    },
+    {
+     "timeframe": "4h",
+     "type": "rsi_above",
+     "level": 70,
+     "note": "4h overbought"
+    },
+    {
+     "timeframe": "4h",
+     "type": "rsi_below",
+     "level": 30,
+     "note": "4h oversold"
+    }
+   ]
+  },
+  "SOL": {
+   "pair": "SOLUSDT",
+   "chartarrow": "BINANCE:SOLUSDT",
+   "levels": [
+    {
+     "price": 63.2,
+     "label": "Range high"
+    },
+    {
+     "price": 57.99,
+     "label": "28 Dec low"
+    },
+    {
+     "price": 56.23,
+     "label": "21 Dec low"
+    },
+    {
+     "price": 52.91,
+     "label": "Higher low"
+    },
+    {
+     "price": 51.94,
+     "label": "Crash low"
+    }
+   ],
+   "triggers": [
+    {
+     "timeframe": "1D",
+     "type": "close_above",
+     "level": 63.2,
+     "note": "range breakout"
+    },
+    {
+     "timeframe": "1D",
+     "type": "close_below",
+     "level": 57.99,
+     "note": "loses 28 Dec low"
+    },
+    {
+     "timeframe": "4h",
+     "type": "rsi_above",
+     "level": 70,
+     "note": "4h overbought"
+    },
+    {
+     "timeframe": "4h",
+     "type": "rsi_below",
+     "level": 30,
+     "note": "4h oversold"
+    }
+   ]
+  },
+  "NEAR": {
+   "pair": "NEARUSD",
+   "chartarrow": "BINANCE:NEARUSDT",
+   "levels": [
+    {
+     "price": 3.04,
+     "label": "8 Dec high"
+    },
+    {
+     "price": 2.563,
+     "label": "14 Dec high"
+    },
+    {
+     "price": 2.461,
+     "label": "19 Dec high"
+    },
+    {
+     "price": 2.31,
+     "label": "Breakout level"
+    },
+    {
+     "price": 2.07,
+     "label": "28 Dec low"
+    },
+    {
+     "price": 2.029,
+     "label": "22 Dec low"
+    }
+   ],
+   "triggers": [
+    {
+     "timeframe": "1D",
+     "type": "close_above",
+     "level": 2.57,
+     "note": "clears 14 Dec high and 4h 200 EMA"
+    },
+    {
+     "timeframe": "1D",
+     "type": "close_below",
+     "level": 2.07,
+     "note": "loses 28 Dec low"
+    },
+    {
+     "timeframe": "4h",
+     "type": "rsi_above",
+     "level": 70,
+     "note": "4h overbought"
+    },
+    {
+     "timeframe": "4h",
+     "type": "rsi_below",
+     "level": 30,
+     "note": "4h oversold"
+    }
+   ]
+  }
+ },
+ "stocks": {
+  "_comment": "Not read by scan.py (Kraken has no shares). Use FMP daily closes, as the existing alerts do; open the ChartArrow chart for intraday views.",
+  "NVDA": {
+   "chartarrow": "NASDAQ:NVDA",
+   "levels": [
+    {
+     "price": 159.98,
+     "label": "1 Dec high"
+    },
+    {
+     "price": 146.25,
+     "label": "21 Dec high"
+    },
+    {
+     "price": 137.71,
+     "label": "28 Dec low"
+    },
+    {
+     "price": 133.61,
+     "label": "23 Dec low"
+    },
+    {
+     "price": 130.35,
+     "label": "17 Dec gap"
+    },
+    {
+     "price": 124.5,
+     "label": "20 Nov low"
+    },
+    {
+     "price": 118.25,
+     "label": "16 Dec low"
+    }
+   ],
+   "triggers": [
+    {
+     "timeframe": "1D",
+     "type": "close_above",
+     "level": 146.25,
+     "note": "range breakout"
+    },
+    {
+     "timeframe": "1D",
+     "type": "close_below",
+     "level": 137.7,
+     "note": "loses 28 Dec low"
+    },
+    {
+     "timeframe": "1D",
+     "type": "rsi_above",
+     "level": 70,
+     "note": "daily overbought"
+    },
+    {
+     "timeframe": "1D",
+     "type": "rsi_below",
+     "level": 30,
+     "note": "daily oversold"
+    }
+   ]
+  },
+  "TSLA": {
+   "chartarrow": "NASDAQ:TSLA",
+   "levels": [
+    {
+     "price": 430.5,
+     "label": "3 Dec high"
+    },
+    {
+     "price": 406.2,
+     "label": "21 Dec high"
+    },
+    {
+     "price": 379.78,
+     "label": "28 Dec low"
+    },
+    {
+     "price": 357.7,
+     "label": "7 Dec low"
+    },
+    {
+     "price": 343.6,
+     "label": "11 Dec low"
+    }
+   ],
+   "triggers": [
+    {
+     "timeframe": "1D",
+     "type": "close_above",
+     "level": 406.2,
+     "note": "clears 21 Dec high"
+    },
+    {
+     "timeframe": "1D",
+     "type": "close_below",
+     "level": 378.8,
+     "note": "loses 28 Dec low and 200-day average"
+    },
+    {
+     "timeframe": "1D",
+     "type": "rsi_above",
+     "level": 70,
+     "note": "daily overbought"
+    },
+    {
+     "timeframe": "1D",
+     "type": "rsi_below",
+     "level": 30,
+     "note": "daily oversold"
+    }
+   ]
+  },
+  "ANT": {
+   "chartarrow": "NASDAQ:ANT",
+   "note": "Listed 19 Nov 2026: no 100-day or 200-day average exists yet, so the 20/100-day rule cannot run before about April 2027.",
+   "levels": [
+    {
+     "price": 161.87,
+     "label": "24 Dec high"
+    },
+    {
+     "price": 149.21,
+     "label": "29 Dec low"
+    },
+    {
+     "price": 135.12,
+     "label": "22 Dec low"
+    },
+    {
+     "price": 111.5,
+     "label": "IPO first trade"
+    },
+    {
+     "price": 73.85,
+     "label": "25 Nov low"
+    }
+   ],
+   "triggers": [
+    {
+     "timeframe": "1D",
+     "type": "close_above",
+     "level": 161.87,
+     "note": "new high since listing"
+    },
+    {
+     "timeframe": "1D",
+     "type": "close_below",
+     "level": 149.2,
+     "note": "loses 29 Dec low"
+    },
+    {
+     "timeframe": "1D",
+     "type": "rsi_above",
+     "level": 70,
+     "note": "daily overbought"
+    },
+    {
+     "timeframe": "1D",
+     "type": "rsi_below",
+     "level": 30,
+     "note": "daily oversold"
+    }
+   ]
+  }
+ }
+}
